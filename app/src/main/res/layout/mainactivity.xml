@@ -1,0 +1,84 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Pleasant Image -->
+        <ImageView
+            android:id="@+id/headerImage"
+            android:layout_width="250dp"
+            android:layout_height="180dp"
+            android:src="@drawable/peace_girl"
+            android:scaleType="fitCenter"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Prompt Text -->
+        <TextView
+            android:id="@+id/tvQuestion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="How are you feeling today?"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Mood-based Quote -->
+        <TextView
+            android:id="@+id/tvMoodQuote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="You are enough, just as you are 🌼"
+            android:textSize="16sp"
+            android:textColor="#EDE7F6"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Mood Cards Grid -->
+        <GridLayout
+            android:id="@+id/moodGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:rowCount="3"
+            android:alignmentMode="alignMargins"
+            android:useDefaultMargins="true">
+
+            <Button
+                android:id="@+id/btnSafe"
+                style="@style/TaraMoodCard"
+                android:text="🙂 Safe" />
+
+            <Button
+                android:id="@+id/btnNumb"
+                style="@style/TaraMoodCard"
+                android:text="😶 Numb" />
+
+            <Button
+                android:id="@+id/btnOverwhelmed"
+                style="@style/TaraMoodCard"
+                android:text="😵 Overwhelmed" />
+
+            <Button
+                android:id="@+id/btnDisconnected"
+                style="@style/TaraMoodCard"
+                android:text="🥀 Disconnected" />
+
+            <Button
+                android:id="@+id/btnHopeful"
+                style="@style/TaraMoodCard"
+                android:text="🌈 Hopeful" />
+        </GridLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Divine Image -->
+        <ImageView
+            android:id="@+id/headerImage"
+            android:layout_width="220dp"
+            android:layout_height="160dp"
+            android:layout_marginBottom="20dp"
+            android:src="@drawable/peace_girl"
+            android:contentDescription="Divine Art"
+            android:scaleType="fitCenter" />
+
+        <!-- Prompt Text -->
+        <TextView
+            android:id="@+id/tvCheckInPrompt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="How are you feeling today?"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Mood-based Quote (Placeholder) -->
+        <TextView
+            android:id="@+id/tvMoodQuote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your soul is always worthy, no matter the weather inside 🌙"
+            android:textColor="#F3E5F5"
+            android:textSize="16sp"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Mood Buttons -->
+        <Button
+            android:id="@+id/btnSafe"
+            style="@style/TaraMoodCard"
+            android:text="🙂 Safe" />
+
+        <Button
+            android:id="@+id/btnNumb"
+            style="@style/TaraMoodCard"
+            android:text="😶 Numb"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnOverwhelmed"
+            style="@style/TaraMoodCard"
+            android:text="😵 Overwhelmed"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnDisconnected"
+            style="@style/TaraMoodCard"
+            android:text="🥀 Disconnected"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnHopeful"
+            style="@style/TaraMoodCard"
+            android:text="🌈 Hopeful"
+            android:layout_marginTop="12dp" />
+    </LinearLayout>
+</ScrollView>

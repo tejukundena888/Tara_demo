@@ -1,0 +1,15 @@
+<!-- res/drawable/bg_circle_main.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!--  this color is my desired one -->
+    <solid android:color="#E6A27B" /> <!-- Example: pastel plum -->
+
+    <stroke
+        android:width="2dp"
+        android:color="#E6A27B" />
+
+    <size
+        android:width="64dp"
+        android:height="64dp" />
+</shape>

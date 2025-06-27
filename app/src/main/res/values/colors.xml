@@ -1,0 +1,11 @@
+<resources>
+    <!-- Soft and natural affirmation colors -->
+    <color name="affirmation_peach">#F4CBB2</color>
+    <color name="affirmation_taupe">#B89888</color>
+    <color name="affirmation_clay_orange">#E6A27B</color>
+    <color name="affirmation_beige">#E5DBCA</color>
+    <color name="affirmation_sage">#A5A59F</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+    <color name="white">#FFFFFF</color>
+</resources>
