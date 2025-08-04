@@ -1,42 +1,97 @@
 package com.example.tara
 
-// Import necessary Android classes
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-
-// Import your SharedPreferences helper to check if an account exists
+import androidx.core.app.ActivityCompat
 import storage.SharedPrefsHelper
 
-// 🌟 SplashActivity shows the app's logo or intro screen briefly when the app launches
+/**
+ * SplashActivity
+ * --------------
+ * This is the very first activity that runs when the Tāra app launches.
+ *
+ * Responsibilities:
+ * 1. Show the splash screen layout.
+ * 2. Request notification permissions on Android 13+ (TIRAMISU) devices.
+ * 3. Decide the next screen based on whether the user has an account:
+ *    - If account exists → MainScreenActivity
+ *    - If no account → DashboardActivity
+ */
 class SplashActivity : AppCompatActivity() {
+
+    companion object {
+        // Request code for identifying notification permission result
+        private const val NOTIFICATION_PERMISSION_REQUEST_CODE = 1001
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_splash) // Shows splash screen UI
 
-        // Set the layout for the splash screen (defined in activity_splash.xml)
-        setContentView(R.layout.activity_splash)
-
-        // ⏳ Use Handler to delay execution for 2 seconds (2000ms)
-        Handler(Looper.getMainLooper()).postDelayed({
-
-            // ✅ Check if user has an account saved in SharedPreferences
-            val nextActivity = if (SharedPrefsHelper.hasAccount(this)) {
-                // 👉 If account exists, go to CheckInActivity
-                CheckInActivity::class.java
-            } else {
-                // 👉 If no account exists, go to MainScreenActivity (to create account)
-                MainScreenActivity::class.java
+        // ✅ Request notification permission for Android 13+ (TIRAMISU)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Check if POST_NOTIFICATIONS permission is already granted
+            if (ActivityCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                // If not granted, request the permission
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    NOTIFICATION_PERMISSION_REQUEST_CODE
+                )
+                return // Stop here — wait for permission result
             }
+        }
 
-            // 🚀 Start the chosen activity
-            startActivity(Intent(this, nextActivity))
+        // If permission already granted or device < Android 13, move to next screen
+        navigateNext()
+    }
 
-            // ❌ Finish SplashActivity so user can’t return to it by pressing back
-            finish()
+    /**
+     * Handles the result of a permission request (Android runtime permissions).
+     */
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
-        }, 2000) // ⏰ Delay duration: 2 seconds to show splash screen
+        if (requestCode == NOTIFICATION_PERMISSION_REQUEST_CODE) {
+            // Check if the permission was denied
+            if (grantResults.isNotEmpty() && grantResults[0] != PackageManager.PERMISSION_GRANTED) {
+                // 🚫 User denied permission — show a warning
+                Toast.makeText(
+                    this,
+                    "Notifications are disabled. You may miss letter and guardian alerts.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            // Continue to the next screen regardless of permission choice
+            navigateNext()
+        }
+    }
+
+    /**
+     * Determines where to navigate next:
+     * - If user has an account saved → Go to MainScreenActivity.
+     * - If no account found → Go to DashboardActivity (account creation / login).
+     */
+    private fun navigateNext() {
+        val hasAccount = SharedPrefsHelper.hasAccount(this) // Check account existence
+        if (hasAccount) {
+            startActivity(Intent(this, MainScreenActivity::class.java))
+        } else {
+            startActivity(Intent(this, DashboardActivity::class.java))
+        }
+        finish() // Close splash screen so it's not in the back stack
     }
 }

@@ -32,7 +32,7 @@
             android:textStyle="bold"
             android:layout_marginBottom="16dp" />
 
-        <!-- Mood-based Quote (Placeholder) -->
+        <!-- Mood-based Quote -->
         <TextView
             android:id="@+id/tvMoodQuote"
             android:layout_width="match_parent"
@@ -47,31 +47,47 @@
         <!-- Mood Buttons -->
         <Button
             android:id="@+id/btnSafe"
-            style="@style/TaraMoodCard"
-            android:text="🙂 Safe" />
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🙂 Safe"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#4A148C"
+            android:layout_marginTop="8dp" />
 
         <Button
             android:id="@+id/btnNumb"
-            style="@style/TaraMoodCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="😶 Numb"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#4A148C"
             android:layout_marginTop="12dp" />
 
         <Button
             android:id="@+id/btnOverwhelmed"
-            style="@style/TaraMoodCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="😵 Overwhelmed"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#4A148C"
             android:layout_marginTop="12dp" />
 
         <Button
             android:id="@+id/btnDisconnected"
-            style="@style/TaraMoodCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="🥀 Disconnected"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#4A148C"
             android:layout_marginTop="12dp" />
 
         <Button
             android:id="@+id/btnHopeful"
-            style="@style/TaraMoodCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="🌈 Hopeful"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#4A148C"
             android:layout_marginTop="12dp" />
     </LinearLayout>
 </ScrollView>

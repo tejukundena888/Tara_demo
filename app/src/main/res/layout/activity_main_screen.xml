@@ -1,104 +1,137 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    dashboard_layout.xml
+
+    This is the main dashboard screen of the Tāra app.
+    It contains:
+    - A top app bar with the title
+    - A background image
+    - Scrollable content with an affirmation image
+    - A grid of feature buttons
+    - A central "Tap Here" button
+    - A greeting text
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- 📸 Background Image -->
-    <ImageView
-        android:id="@+id/bgImage"
+    <!-- 📌 Top App Bar with Settings Menu -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/orange_primary"
+        android:title="Tāra"
+        android:titleTextColor="#FFFFFF"
+        app:titleCentered="true" />
+
+    <!-- 📸 Background & Content -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/peace_girl"
-        android:scaleType="centerCrop"
-        android:alpha="0.3" />
-
-    <!-- 🌸 Main Content -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp"
-        android:gravity="center_horizontal"
-        android:background="@android:color/transparent">
-
-        <!-- 🌈 Affirmation Static Image -->
-
-        <!-- 🔲 Grid Buttons -->
-
+        android:layout_marginTop="?attr/actionBarSize">
+        <!-- Background image with slight transparency -->
         <ImageView
-            android:id="@+id/affirmationImage"
+            android:id="@+id/bgImage"
             android:layout_width="match_parent"
-            android:layout_height="300dp"
-            android:layout_marginBottom="45dp"
+            android:layout_height="match_parent"
+            android:src="@drawable/peace_girl"
             android:scaleType="centerCrop"
-            android:src="@drawable/img" />
-
-        <GridLayout
-            android:id="@+id/dashboardGrid"
+            android:alpha="0.3" />
+        <!-- Scrollable content -->
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:rowCount="2"
-            android:alignmentMode="alignMargins"
-            android:useDefaultMargins="true"
-            android:paddingTop="16dp">
+            android:layout_height="match_parent"
+            android:padding="16dp">
+            <!-- Feature buttons arranged in a 2-column grid -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
 
-            <!-- 📝 Button 1 -->
-            <Button
-                android:id="@+id/btnUnsentLetters"
-                android:layout_width="0dp"
-                android:layout_height="78dp"
-                android:layout_columnWeight="1"
-                android:backgroundTint="#A5A59F"
-                android:text="📝 Unsent Letters"
-                android:textColor="#FFFFFF"
-                android:textAllCaps="false" />
+                <ImageView
+                    android:id="@+id/affirmationImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    android:layout_marginBottom="32dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img" />
 
-            <!-- 🔔 Button 2 -->
-            <Button
-                android:id="@+id/btnGuardianAlert"
-                android:layout_width="0dp"
-                android:layout_height="78dp"
-                android:layout_columnWeight="1"
-                android:backgroundTint="#E6A27B"
-                android:text="🔔 Guardian Alert"
-                android:textColor="#FFFFFF"
-                android:textAllCaps="false" />
+                <GridLayout
+                    android:id="@+id/dashboardGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="2"
+                    android:alignmentMode="alignMargins"
+                    android:useDefaultMargins="true"
+                    android:paddingTop="16dp">
+                    <!-- 📝 Unsent Letters -->
+                    <Button
+                        android:id="@+id/btnUnsentLetters"
+                        android:layout_width="0dp"
+                        android:layout_height="78dp"
+                        android:layout_columnWeight="1"
+                        android:backgroundTint="#A5A59F"
+                        android:text="📝 Unsent Letters"
+                        android:textColor="#FFFFFF"
+                        android:textAllCaps="false" />
+                    <!-- 🔔 Guardian Alert -->
+                    <Button
+                        android:id="@+id/btnGuardianAlert"
+                        android:layout_width="0dp"
+                        android:layout_height="78dp"
+                        android:layout_columnWeight="1"
+                        android:backgroundTint="#E6A27B"
+                        android:text="🔔 Guardian Alert"
+                        android:textColor="#FFFFFF"
+                        android:textAllCaps="false" />
+                    <!-- 📒 Mood Journal -->
+                    <Button
+                        android:id="@+id/btnMoodJournal"
+                        android:layout_width="0dp"
+                        android:layout_height="78dp"
+                        android:layout_columnWeight="1"
+                        android:backgroundTint="#B89888"
+                        android:text="📒 Mood Journal"
+                        android:textColor="#FFFFFF"
+                        android:textAllCaps="false" />
+                    <!-- 👤 My Account -->
+                    <Button
+                        android:id="@+id/btnMyAccount"
+                        android:layout_width="0dp"
+                        android:layout_height="78dp"
+                        android:layout_columnWeight="1"
+                        android:backgroundTint="#E5DBCA"
+                        android:text="👤 My Account"
+                        android:textColor="#333333"
+                        android:textAllCaps="false" />
+                </GridLayout>
 
-            <!-- 📒 Button 3 -->
-            <Button
-                android:id="@+id/btnMoodJournal"
-                android:layout_width="0dp"
-                android:layout_height="78dp"
-                android:layout_columnWeight="1"
-                android:backgroundTint="#B89888"
-                android:text="📒 Mood Journal"
-                android:textColor="#FFFFFF"
-                android:textAllCaps="false" />
+                <!-- Tap Here Button -->
+                <Button
+                    android:id="@+id/btnMain"
+                    android:layout_width="200dp"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="40dp"
+                    android:background="@drawable/bg_circle_main"
+                    android:text="Tap Here"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp" />
 
-            <!-- 👤 Button 4 -->
-            <Button
-                android:id="@+id/btnMyAccount"
-                android:layout_width="0dp"
-                android:layout_height="78dp"
-                android:layout_columnWeight="1"
-                android:backgroundTint="#E5DBCA"
-                android:text="👤 My Account"
-                android:textColor="#333333"
-                android:textAllCaps="false" />
-        </GridLayout>
-
-        <!-- ➕ Expandable Main Button -->
-        <Button
-            android:id="@+id/btnMain"
-            android:layout_width="200dp"
-            android:layout_height="150dp"
-            android:layout_gravity="bottom|center"
-            android:layout_margin="100dp"
-            android:background="@drawable/bg_circle_main"
-            android:text="Tap Here"
-            android:textColor="#FFFFFF"
-            android:textSize="20dp" />
-    </LinearLayout>
-</FrameLayout>
+                <!-- Greeting -->
+                <TextView
+                    android:id="@+id/tvGreeting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="✨ Welcome!"
+                    android:textColor="#e5a365"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

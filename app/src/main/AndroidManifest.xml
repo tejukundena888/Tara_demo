@@ -1,15 +1,24 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.tara">
 
+    <!-- 📢 Required for notifications on Android 13+ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- ⏰ Required for exact alarms on Android 12+ -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <!-- 🔄 Required to restart reminders after device reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.Tara">
 
-        <!-- Splash launches first -->
+        <!-- 🚀 Entry point: Splash screen -->
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -20,20 +29,104 @@
             </intent-filter>
         </activity>
 
-        <!-- Check-in screen -->
+        <!-- 💫 Dashboard with scroll images + account/login -->
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- 🧠 Mood Check-in Activity -->
         <activity
             android:name=".CheckInActivity"
+            android:exported="false"
             android:screenOrientation="portrait" />
 
-        <!-- Main screen after check-in/account -->
+        <!-- 🎯 Main screen after login or account creation -->
         <activity
             android:name=".MainScreenActivity"
+            android:exported="false"
             android:screenOrientation="portrait" />
 
-        <!-- If using Compose main entry -->
+        <!-- 🧩 Optional Compose UI container (unused) -->
         <activity
             android:name=".MainActivity"
+            android:exported="false"
             android:screenOrientation="portrait" />
+
+        <!-- 👤 Account creation screen -->
+        <activity
+            android:name=".AccountCreationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="portrait" />
+
+        <!-- 📂 My Account -->
+        <activity
+            android:name=".AccountActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- 🔐 Login screen -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- 🔔 Guardian alerts and requests -->
+        <activity
+            android:name=".GuardianActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- ✅ Added missing Guardian-related activities -->
+        <activity
+            android:name=".GuardianHistoryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".GuardianRulesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".GuardianAlertsActivity"
+            android:exported="false"
+            android:hardwareAccelerated="false"
+            android:screenOrientation="portrait" />
+
+        <!-- 💌 Unsent Letters interface -->
+        <activity
+            android:name=".LettersActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- 📬 Broadcast receiver for letter notifications -->
+        <receiver
+            android:name=".LetterNotificationReceiver"
+            android:exported="true" />
+
+        <activity
+            android:name=".LetterDialogActivity"
+            android:theme="@style/Theme.AppCompat.Dialog"
+            android:exported="false" />
+
+        <!-- 📓 Mood Journal Activity -->
+        <activity
+            android:name=".MoodJournalActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+
+        <!-- 🔄 Boot receiver to reschedule reminders after reboot -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 </manifest>

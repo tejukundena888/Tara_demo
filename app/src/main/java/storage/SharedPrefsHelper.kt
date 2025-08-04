@@ -3,32 +3,53 @@ package storage
 import android.content.Context
 import android.content.SharedPreferences
 
-// 🔐 SharedPrefsHelper is a singleton object used to manage local app preferences (key-value storage)
+/**
+ * SharedPrefsHelper
+ * -----------------
+ * Handles storing and retrieving lightweight user session data
+ * like username, password, account type, and login state.
+ */
 object SharedPrefsHelper {
 
-    // 🗂️ Name of the SharedPreferences file
     private const val PREF_NAME = "tara_prefs"
-
-    // 🔑 Key used to store whether the user has created an account
     private const val KEY_HAS_ACCOUNT = "has_account"
+    private const val KEY_USERNAME = "username"
+    private const val KEY_PASSWORD = "password"
+    private const val KEY_IS_ANONYMOUS = "is_anonymous"
 
-    /**
-     * ✅ Save whether the user has an account or not
-     * @param context - the context from activity or application
-     * @param hasAccount - true if user has created an account, false otherwise
-     */
-    fun setHasAccount(context: Context, hasAccount: Boolean) {
-        val prefs: SharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putBoolean(KEY_HAS_ACCOUNT, hasAccount).apply() // save value asynchronously
+    // Get SharedPreferences instance
+    private fun getPrefs(context: Context): SharedPreferences {
+        return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
     }
 
-    /**
-     * 🔍 Check whether an account exists in SharedPreferences
-     * @param context - the context from activity or application
-     * @return true if user has an account, false otherwise
-     */
+    // Save user credentials & account type
+    fun saveCredentials(context: Context, username: String, password: String, isAnonymous: Boolean) {
+        getPrefs(context).edit()
+            .putString(KEY_USERNAME, username)
+            .putString(KEY_PASSWORD, password)
+            .putBoolean(KEY_IS_ANONYMOUS, isAnonymous)
+            .putBoolean(KEY_HAS_ACCOUNT, true)
+            .apply()
+    }
+
+    // Retrieve stored username
+    fun getUsername(context: Context): String {
+        return getPrefs(context).getString(KEY_USERNAME, "") ?: ""
+    }
+
+    // Check if user has an account
     fun hasAccount(context: Context): Boolean {
-        val prefs: SharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        return prefs.getBoolean(KEY_HAS_ACCOUNT, false) // return saved value or false by default
+        return getPrefs(context).getBoolean(KEY_HAS_ACCOUNT, false)
     }
+
+    // Check if account is anonymous
+    fun isUserAnonymous(context: Context): Boolean {
+        return getPrefs(context).getBoolean(KEY_IS_ANONYMOUS, false)
+    }
+
+    // Clear stored session
+    fun clearCredentials(context: Context) {
+        getPrefs(context).edit().clear().apply()
+    }
+
 }
