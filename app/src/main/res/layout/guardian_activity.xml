@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF7F2">
+
+    <!-- 🍑 Top App Bar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarGuardian"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="45dp"
+        android:background="#F7B7A3"
+        android:elevation="4dp"
+        android:title="Guardian Center"
+        android:titleTextColor="#B26E63"
+        app:titleCentered="true" />
+
+    <!-- 📜 Scrollable main content -->
+    <ScrollView
+        android:id="@+id/scrollView3"
+        android:layout_width="match_parent"
+        android:layout_height="554dp"
+        android:layout_marginTop="?attr/actionBarSize"
+        android:layout_marginBottom="90dp"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:id="@+id/guardianLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <!-- Username input for sending guardian requests -->
+            <EditText
+                android:id="@+id/etGuardianUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_rounded_edittext"
+                android:hint="Enter guardian's username"
+                android:textColorHint="#B26E63"
+                android:inputType="textPersonName"
+                android:padding="16dp"
+                android:textColor="#B26E63"
+                android:textSize="16sp" />
+
+            <!-- Button to send guardian request -->
+            <Button
+                android:id="@+id/btnSendRequest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="30dp"
+                android:backgroundTint="#F6B29C"
+                android:elevation="2dp"
+                android:minHeight="48dp"
+                android:text="Send Request"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp" />
+
+            <!-- Label for my guardians section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="My Guardians"
+                android:textColor="#B26E63"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Container for my guardians -->
+            <LinearLayout
+                android:id="@+id/guardiansList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_soft_card"
+                android:elevation="2dp"
+                android:textColor="#A87C7C"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Label for incoming requests section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="Incoming Requests"
+                android:textColor="#B26E63"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Container for incoming requests -->
+            <LinearLayout
+                android:id="@+id/requestList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_soft_card"
+                android:elevation="2dp"
+                android:textColor="#A87C7C"
+                android:orientation="vertical"
+                android:padding="12dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ✨ Floating bottom navigation bar -->
+    <LinearLayout
+        android:id="@+id/floatingBottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_gravity="bottom"
+        android:layout_margin="20dp"
+        android:background="@drawable/bg_floating_bar"
+        android:elevation="10dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:weightSum="3">
+
+        <!-- 🕓 History Button -->
+        <LinearLayout
+            android:id="@+id/layoutHistory"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="History"
+                android:src="@drawable/ic_history"
+                android:padding="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="History"
+                android:textSize="12sp"
+                android:textColor="#A87C7C" />
+        </LinearLayout>
+
+        <!-- 📜 Rules Button -->
+        <LinearLayout
+            android:id="@+id/layoutRules"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="Rules"
+                android:src="@drawable/ic_policy"
+                android:padding="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rules"
+                android:textSize="12sp"
+                android:textColor="#A87C7C" />
+        </LinearLayout>
+
+        <!-- 🚨 Alerts Button -->
+        <LinearLayout
+            android:id="@+id/layoutAlerts"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="Alerts"
+                android:src="@drawable/ic_alert"
+                android:padding="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Alerts"
+                android:textSize="12sp"
+                android:textColor="#A87C7C" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

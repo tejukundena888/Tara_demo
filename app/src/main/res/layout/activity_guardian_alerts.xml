@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/bg_mood_journal">
+
+    <!-- Screen Title -->
+    <TextView
+        android:id="@+id/textTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📢 Guardian Alerts"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#6A1B9A"
+        android:gravity="center"
+        android:layout_marginBottom="12dp" />
+
+    <!-- RecyclerView to Display Alerts -->
+
+    <androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/recyclerViewGuardianAlerts"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp" />
+
+    <TextView
+        android:id="@+id/textTimestamp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="2025-07-31 10:20 AM"
+        android:textSize="12sp"
+        android:textColor="#666" />
+
+    <TextView
+        android:id="@+id/textMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Guardian alert message here..."
+        android:textSize="16sp"
+        android:textColor="#000"
+        android:layout_marginTop="4dp" />
+
+</LinearLayout>

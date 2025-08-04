@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="8dp"
+    android:background="@drawable/bg_soft_card"
+    android:layout_marginBottom="8dp">
+
+    <!-- Sender's name -->
+    <TextView
+        android:id="@+id/tvRequestSender"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="SenderUsername"
+        android:textColor="#000"
+        android:textSize="16sp" />
+
+    <!-- Accept -->
+    <Button
+        android:id="@+id/btnAccept"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Accept"
+        android:backgroundTint="#81C784"
+        android:textColor="#fff" />
+
+    <!-- Reject -->
+    <Button
+        android:id="@+id/btnReject"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Reject"
+        android:backgroundTint="#E57373"
+        android:textColor="#fff"
+        android:layout_marginStart="8dp" />
+</LinearLayout>

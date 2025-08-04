@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/slide_youcan"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create Your Tāra Account"
+            android:textSize="22sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
+
+        <!-- 🌐 User Type Selection -->
+        <RadioGroup
+            android:id="@+id/radioGroupUserType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <RadioButton
+                android:id="@+id/radioIdentified"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Identified"
+                android:checked="true"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/radioAnonymous"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Anonymous"
+                android:textColor="#FFFFFF"
+                android:layout_marginStart="24dp" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/editUsername"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter username"
+            android:inputType="textPersonName"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#000000"
+            android:padding="12dp"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:clickable="true"
+            android:importantForAccessibility="no"
+            android:privateImeOptions="disableHandwriting=true"
+            android:layout_marginBottom="16dp" />
+
+        <EditText
+            android:id="@+id/editPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter password"
+            android:inputType="textPassword"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#000000"
+            android:padding="12dp"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:clickable="true"
+            android:importantForAccessibility="no"
+            android:privateImeOptions="disableHandwriting=true"
+            android:layout_marginBottom="24dp" />
+
+        <Button
+            android:id="@+id/btnCreateAccountNow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✨ Create Account"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#6A1B9A"
+            android:elevation="6dp" />
+    </LinearLayout>
+</ScrollView>

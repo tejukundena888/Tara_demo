@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Root ScrollView to allow scrolling when content exceeds screen height -->
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:background="@drawable/bg_mood_journal">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="How are you feeling today?"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp"
+            android:textColor="#6A1B9A"
+            android:layout_gravity="center"/>
+
+        <!-- Mood Spinner -->
+        <Spinner
+            android:id="@+id/spinnerMood"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:backgroundTint="#B39DDB"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Journal Input -->
+        <EditText
+            android:id="@+id/editJournalEntry"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:hint="Write your thoughts here..."
+            android:gravity="top"
+            android:background="@drawable/bg_edittext"
+            android:padding="16dp"
+            android:textColor="#4A148C"
+            android:textSize="16sp"
+            android:inputType="textMultiLine" />
+
+        <!-- Save Button -->
+        <Button
+            android:id="@+id/btnSaveEntry"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Save Mood"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#CE93D8"
+            android:textColor="#FFF" />
+
+        <!-- Saved Text Preview -->
+        <TextView
+            android:id="@+id/tvSavedEntry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text=""
+            android:textColor="#4A148C"
+            android:textSize="16sp"
+            android:padding="8dp"
+            android:background="#F3E5F5"
+            android:visibility="visible" />
+    </LinearLayout>
+</ScrollView>

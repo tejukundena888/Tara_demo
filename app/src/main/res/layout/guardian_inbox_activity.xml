@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guardian Inbox screen where a guardian sees requests to accept -->
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FDF6F0"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:id="@+id/guardianRequestContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Accessibility placeholder (gets hidden later if needed) -->
+        <TextView
+            android:id="@+id/placeholderText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardian requests will appear here."
+            android:textColor="#A1887F"
+            android:textSize="16sp"
+            android:importantForAccessibility="yes" />
+
+    </LinearLayout>
+</ScrollView>

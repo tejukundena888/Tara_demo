@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 🎯 Adaptive Icon Definition -->
+
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 🎨 Background layer of the app icon -->
+
+    <background android:drawable="@color/ic_launcher_background"/>
+    <!-- ✨ Foreground layer of the app icon (usually the main logo) -->
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>

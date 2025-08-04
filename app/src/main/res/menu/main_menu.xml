@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 📋 Menu file for app bar or overflow menu -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- 🚪 Logout Menu Option -->
+    <item
+        android:id="@+id/action_logout"
+        android:title="Logout"
+        android:iconTint="@color/menu_icon_color"
+        android:titleTextColor="@color/menu_text_color"
+        android:icon="@android:drawable/ic_lock_power_off"
+        app:showAsAction="never" />
+</menu>

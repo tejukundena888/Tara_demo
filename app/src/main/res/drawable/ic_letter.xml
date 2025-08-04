@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Envelope base -->
+    <path
+        android:fillColor="#FF6F61"
+        android:pathData="M2,4h20a2,2 0 0 1 2,2v12a2,2 0 0 1 -2,2H2a2,2 0 0 1 -2,-2V6a2,2 0 0 1 2,-2z" />
+
+    <!-- Envelope flap -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M2,6l10,7l10,-7" />
+</vector>

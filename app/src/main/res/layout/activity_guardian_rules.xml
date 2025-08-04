@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    guardian_rules_layout.xml
+
+    Layout for the Guardian Rules screen in the Tāra app.
+    This screen allows the user to enter new guardian rules,
+    add them to the database, and display all saved rules in a list.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Rule input -->
+    <EditText
+        android:id="@+id/etRule"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter guardian rule"
+        android:inputType="text"
+        android:padding="16dp" />
+
+    <!-- Add button -->
+    <Button
+        android:id="@+id/btnAddRule"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Rule"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="@color/affirmation_clay_orange"
+        android:textColor="@android:color/white" />
+
+    <!-- Rules list -->
+    <ListView
+        android:id="@+id/listViewGuardianRules"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="@android:color/darker_gray"
+        android:dividerHeight="1dp"
+        android:layout_marginTop="12dp"/>
+</LinearLayout>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    letters_layout.xml
+
+    Layout for the "Letters" feature in the Tāra app.
+    This screen allows users to write unsent letters, set reminders (date/time),
+    and view previously saved letters.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lettersScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingTop="70dp">
+
+        <!-- 💌 Header Image -->
+        <ImageView
+            android:id="@+id/headerImage"
+            android:layout_width="180dp"
+            android:layout_height="140dp"
+            android:src="@drawable/peace_girl"
+            android:contentDescription="Letter Art"
+            android:layout_marginBottom="16dp"
+            android:scaleType="fitCenter" />
+
+        <!-- 📝 Prompt -->
+        <TextView
+            android:id="@+id/textPrompt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="What would you write if no one had to read it?"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <!-- ✍️ Letter Input -->
+        <EditText
+            android:id="@+id/editLetterText"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:hint="Write your unsent letter here..."
+            android:gravity="top|start"
+            android:padding="16dp"
+            android:background="@drawable/bg_edittext"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 📅 Date Picker -->
+        <Button
+            android:id="@+id/btnSelectDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📅 Select Date"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#BA68C8"
+            android:textColor="#FFFFFF" />
+
+        <!-- ⏰ Time Picker -->
+        <Button
+            android:id="@+id/btnSelectTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⏰ Select Time"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#9575CD"
+            android:textColor="#FFFFFF" />
+
+        <!-- 💾 Save Letter -->
+        <Button
+            android:id="@+id/btnSaveLetter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💌 Save Letter"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#E6A27B"
+            android:textColor="#FFFFFF" />
+
+        <!-- 📜 Saved Letters Section -->
+        <TextView
+            android:id="@+id/textSavedLetters"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No letters yet..."
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:layout_marginTop="24dp" />
+
+    </LinearLayout>
+</ScrollView>

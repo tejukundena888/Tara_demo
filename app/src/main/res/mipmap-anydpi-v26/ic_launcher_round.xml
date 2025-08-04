@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 🎯 Adaptive Icon Definition for Tāra App -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 🖼 Background layer: Using an image (peace_girl) instead of a solid color -->
+    <background android:drawable="@drawable/peace_girl" />
+
+    <!-- ✨ Foreground layer: The main logo/icon -->
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+
+</adaptive-icon>
